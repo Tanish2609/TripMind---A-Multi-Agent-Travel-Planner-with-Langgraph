@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TripMind helps turn travel ideas into practical, considered itineraries.">
+  <title>TripMind — Plan better trips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="TripMind home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 19.5 17.8 7.2M13.9 5.1l4.2-1.2 1.2 1.2-1.2 4.2-3.1.9-3.9 3.9-4.1-4.1 3.9-3.9 1-3Z"/></svg></span>
+        <span>TripMind</span>
+      </a>
+      <div class="header-note"><span></span> Your personal trip desk</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Thoughtful travel, less legwork</p>
+        <h1 id="hero-title">A good trip starts<br>with a clear <em>plan.</em></h1>
+        <p class="hero-copy">Tell us where you’re going and what matters to you. We’ll bring the flights, stays, and a day-by-day route into one practical brief.</p>
+      </section>
+
+      <section class="planner" aria-labelledby="planner-title">
+        <div class="planner-heading">
+          <div>
+            <p class="section-kicker">Start a new plan</p>
+            <h2 id="planner-title">Where shall we look?</h2>
+          </div>
+          <p class="planner-hint">The more detail you share, the more useful your plan will be.</p>
+        </div>
+        <form id="travel-form" novalidate>
+          <label for="travel-query">Your trip details</label>
+          <textarea id="travel-query" name="message" rows="4" placeholder="e.g. A relaxed 6-day trip to Kyoto in April from Delhi. Two people, mid-range budget, interested in food, gardens and a day trip to Nara."></textarea>
+          <div class="form-footer">
+            <div class="suggestions" aria-label="Example trip requests">
+              <button type="button" class="suggestion">Weekend in Goa</button>
+              <button type="button" class="suggestion">7 days in Japan</button>
+              <button type="button" class="suggestion">Europe on a budget</button>
+            </div>
+            <button class="submit-button" type="submit"><span>Build my plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="form-message" id="form-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="planning-state" class="planning-state" hidden aria-live="polite">
+        <div class="route-line"><span></span><span></span><span></span><span></span></div>
+        <p class="section-kicker">Working on your trip</p>
+        <h2 id="status-heading">Finding the practical details</h2>
+        <p id="status-copy">We’re comparing routes and collecting a few promising stays.</p>
+      </section>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="section-kicker">Your travel brief</p>
+            <h2 id="results-title">Here’s your plan</h2>
+          </div>
+          <div class="results-actions">
+            <span id="agent-count" class="agent-count"></span>
+            <button id="new-plan" class="text-button" type="button">Plan another trip</button>
+          </div>
+        </div>
+        <div class="result-grid">
+          <article class="brief-card overview-card">
+            <div class="card-label"><span class="card-icon compass-icon">⌁</span> Trip overview</div>
+            <div id="answer-content" class="rich-content"></div>
+          </article>
+          <aside class="supporting-results">
+            <article class="brief-card compact-card">
+              <div class="card-label"><span class="card-icon">✈</span> Flight research</div>
+              <div id="flight-content" class="rich-content compact-content"></div>
+            </article>
+            <article class="brief-card compact-card">
+              <div class="card-label"><span class="card-icon">⌂</span> Stay research</div>
+              <div id="hotel-content" class="rich-content compact-content"></div>
+            </article>
+          </aside>
+        </div>
+        <article class="brief-card itinerary-card">
+          <div class="card-label"><span class="card-icon">☼</span> Suggested itinerary</div>
+          <div id="itinerary-content" class="rich-content"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer><span>TripMind</span><span>Plan with intent. Go with confidence.</span></footer>
+  </div>
+  <script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+</html>
